@@ -23,7 +23,7 @@ class CategorySeeder extends Seeder
                 ]);
             }
         } catch (\Exception $e) {
-            \Log::error('Error en el seeder de categories: ' . $e->getMessage());
+            $this->command->info("Error al processar la categoria '{$category['category']}': " . $e->getMessage());
         }
     }
 }
