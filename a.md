@@ -1,3 +1,0 @@
-laravel
-api
-breeze

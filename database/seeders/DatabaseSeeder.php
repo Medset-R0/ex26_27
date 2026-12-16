@@ -2,9 +2,14 @@
 
 namespace Database\Seeders;
 
+use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Database\Seeders\RoleSeeder;
+use Database\Seeders\CategorySeeder;
+use Database\Seeders\IncidenceSeeder;
+use Database\Seeders\UserSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +20,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Activar la protecció d'assignació massiva $fillable[] i $guarded[]
+        Model::reguard(); 
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $this->command->info('Executant Seeders ...');
+        $this->call([ RoleSeeder::class,
+                      UserSeeder::class,
+                      IncidenceSeeder::class,
+                      CategorySeeder::class, ]);
+
+        $this->command->info('Executant Factories ...');
+        User::factory(100)->create();
+
     }
 }
